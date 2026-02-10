@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://dtvjvqg5g8vty"]
+
+[ext_resource type="Script" uid="uid://bl3by0qbu4d2t" path="res://Scripts/UI/hud.gd" id="1_sprlj"]
+[ext_resource type="Shader" uid="uid://bcoqw1gj4mftc" path="res://Shaders/hud.gdshader" id="2_ny26j"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8glcj"]
+size = Vector2(0.8, 0.4)
+orientation = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ny26j"]
+render_priority = 0
+shader = ExtResource("2_ny26j")
+shader_parameter/hologram_color = Color(0, 0.760784, 1, 1)
+shader_parameter/scan_speed = 0.25
+shader_parameter/scan_density = 40.0
+shader_parameter/flicker_strength = 0.2
+shader_parameter/fresnel_strength = 2.0
+shader_parameter/fresnel_power = 3.0
+
+[node name="HUD" type="Node3D"]
+script = ExtResource("1_sprlj")
+screen_dimensions = Vector2(0.8, 0.4)
+
+[node name="Label3D" type="Label3D" parent="."]
+pixel_size = 0.0005
+offset = Vector2(1, 1)
+no_depth_test = true
+texture_filter = 0
+render_priority = 127
+outline_render_priority = 126
+modulate = Color(0, 0, 0, 1)
+text = "Test
+TESTTESTTESTTESTTEST
+TEST"
+font_size = 64
+outline_size = 1
+autowrap_mode = 3
+
+[node name="BackgroundMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_8glcj")
+surface_material_override/0 = SubResource("ShaderMaterial_ny26j")

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bx2ykrafaxt7n"]
+
+[ext_resource type="Script" uid="uid://eqiff6a73cox" path="res://addons/godot-xr-tools/staging/staging.gd" id="1_http8"]
+[ext_resource type="PackedScene" uid="uid://dx27ojprfaiig" path="res://Scenes/Player/player.tscn" id="2_rg3qb"]
+
+[node name="XRToolsStaging" type="Node3D"]
+script = ExtResource("1_http8")
+main_scene = "uid://di6cwficestpo"
+metadata/_custom_type_script = "uid://eqiff6a73cox"
+
+[node name="Player" parent="." instance=ExtResource("2_rg3qb")]

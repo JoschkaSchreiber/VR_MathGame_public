@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://bcj61rs4nh8au"]
+
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="1_i3g0l"]
+[ext_resource type="Script" uid="uid://bxvddb0q38jak" path="res://Scripts/UI/exponential_spiral_screen.gd" id="1_qjyhf"]
+[ext_resource type="PackedScene" uid="uid://ckyx7emh6ay81" path="res://Scenes/UI/exponential_spiral_ui.tscn" id="2_qjyhf"]
+
+[node name="ExponentialSpiralScreen" type="Node3D"]
+script = ExtResource("1_qjyhf")
+
+[node name="Viewport2Din3D" parent="." instance=ExtResource("1_i3g0l")]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+screen_size = Vector2(1920, 1080)
+scene = ExtResource("2_qjyhf")
+viewport_size = Vector2(1920, 1080)
+scene_properties_keys = PackedStringArray("exponential_spiral_ui.gd")

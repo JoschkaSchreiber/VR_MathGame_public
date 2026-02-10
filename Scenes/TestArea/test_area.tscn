@@ -1,0 +1,41 @@
+[gd_scene load_steps=9 format=3 uid="uid://il0d4kcborqq"]
+
+[ext_resource type="Script" uid="uid://do2lx0yna5a3a" path="res://Scripts/TestArea/test_area.gd" id="1_ltjn5"]
+[ext_resource type="PackedScene" uid="uid://cr6t5mwefkfam" path="res://Scenes/Misc/StaticBox.tscn" id="1_q88p3"]
+[ext_resource type="PackedScene" uid="uid://b8trp6h0nf3f5" path="res://Scenes/ExponentialSpiral/exponential_spiral.tscn" id="2_h5gs2"]
+[ext_resource type="Material" uid="uid://6bwjwrg1xehy" path="res://themes/floor_material_grey.tres" id="2_ppimf"]
+[ext_resource type="PackedScene" uid="uid://b72xyvmbaubwf" path="res://Scenes/Rufi/rufi.tscn" id="4_ppimf"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ppimf"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_ltjn5"]
+sky_material = SubResource("ProceduralSkyMaterial_ppimf")
+
+[sub_resource type="Environment" id="Environment_20xu7"]
+background_mode = 2
+sky = SubResource("Sky_ltjn5")
+tonemap_mode = 2
+
+[node name="TestArea" type="Node3D"]
+script = ExtResource("1_ltjn5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_20xu7")
+
+[node name="Floor" parent="." instance=ExtResource("1_q88p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(25, 1, 25)
+material = ExtResource("2_ppimf")
+
+[node name="ExponentialSpiral" parent="." instance=ExtResource("2_h5gs2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -5, 2.5, 0)
+hide_ui = false
+
+[node name="Rufi" parent="." instance=ExtResource("4_ppimf")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 10.6379, 0, 0)

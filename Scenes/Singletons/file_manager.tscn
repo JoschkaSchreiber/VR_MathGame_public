@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://tfsr6ka8pywi"]
+
+[ext_resource type="Script" uid="uid://raak842tdskv" path="res://Scripts/Singletons/file_manager.gd" id="1_6nutc"]
+
+[node name="FileManager" type="Node"]
+script = ExtResource("1_6nutc")

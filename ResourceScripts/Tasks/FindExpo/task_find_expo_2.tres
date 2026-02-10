@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ComplexNumbersTask" load_steps=2 format=3 uid="uid://r4hdtgt5a8yi"]
+
+[ext_resource type="Script" uid="uid://cvs43ml7ibifi" path="res://ResourceScripts/complex_numbers_task.gd" id="1_ipnvt"]
+
+[resource]
+script = ExtResource("1_ipnvt")
+task_description = "2.5*e^(j*pi/2)"
+target_value = Vector2(0, 2.5)
+task_type = 1
+difficulty = 1
+metadata/_custom_type_script = "uid://cvs43ml7ibifi"

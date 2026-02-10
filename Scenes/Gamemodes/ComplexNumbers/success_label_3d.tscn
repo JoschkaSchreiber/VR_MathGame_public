@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7f15crqtrd13"]
+
+[ext_resource type="Script" uid="uid://co48go7uddova" path="res://Scripts/UI/success_label_3d.gd" id="1_vwcga"]
+
+[node name="SuccessLabel3D" type="Label3D"]
+billboard = 1
+no_depth_test = true
+render_priority = 2
+outline_render_priority = 1
+font_size = 64
+script = ExtResource("1_vwcga")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://tjw3uu0e5svj"]
+
+[ext_resource type="Script" uid="uid://8npd3y04jso4" path="res://Scripts/Misc/safety_net.gd" id="1_nqgoj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jf7m8"]
+size = Vector3(100, 1, 100)
+
+[node name="SafetyNet" type="Area3D"]
+collision_mask = 524289
+script = ExtResource("1_nqgoj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -50, 0)
+shape = SubResource("BoxShape3D_jf7m8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

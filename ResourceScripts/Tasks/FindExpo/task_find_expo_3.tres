@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ComplexNumbersTask" load_steps=2 format=3 uid="uid://dokyt2vrwq2l0"]
+
+[ext_resource type="Script" uid="uid://cvs43ml7ibifi" path="res://ResourceScripts/complex_numbers_task.gd" id="1_kduop"]
+
+[resource]
+script = ExtResource("1_kduop")
+task_description = "7.5*e^(j*pi/4)"
+target_value = Vector2(5.303, 5.303)
+task_type = 1
+difficulty = 1
+metadata/_custom_type_script = "uid://cvs43ml7ibifi"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ComplexNumbersTask" load_steps=2 format=3 uid="uid://bgl3dscgvc7jy"]
+
+[ext_resource type="Script" uid="uid://cvs43ml7ibifi" path="res://ResourceScripts/complex_numbers_task.gd" id="1_kdnh0"]
+
+[resource]
+script = ExtResource("1_kdnh0")
+task_description = "(3+4j)+(2−j)"
+target_value = Vector2(5, 3)
+task_type = 2
+difficulty = 2
+metadata/_custom_type_script = "uid://cvs43ml7ibifi"

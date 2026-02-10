@@ -1,0 +1,62 @@
+[gd_scene load_steps=12 format=3 uid="uid://b4barnco45a1y"]
+
+[ext_resource type="Script" uid="uid://54v54pghg5ck" path="res://Scripts/ComplexNumbers/complex_numbers_scene.gd" id="1_bf4sn"]
+[ext_resource type="Texture2D" uid="uid://cirmwty4j85gw" path="res://assets/ComplexCoordinateSystem100x100.png" id="2_lky30"]
+[ext_resource type="PackedScene" uid="uid://cgxkyesuj7oi2" path="res://Scenes/Gamemodes/ComplexNumbers/floating_label.tscn" id="3_bf4sn"]
+[ext_resource type="PackedScene" uid="uid://bmpse2im5ust1" path="res://Scenes/Gamemodes/ComplexNumbers/task_manager.tscn" id="4_qhs7o"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="6_paiqq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r3lyn"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_qhs7o"]
+sky_material = SubResource("ProceduralSkyMaterial_r3lyn")
+
+[sub_resource type="Environment" id="Environment_lky30"]
+background_mode = 2
+sky = SubResource("Sky_qhs7o")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paiqq"]
+albedo_texture = ExtResource("2_lky30")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_aa377"]
+material = SubResource("StandardMaterial3D_paiqq")
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptt0a"]
+size = Vector3(100, 1, 100)
+
+[node name="ComplexNumbersScene" type="Node3D"]
+script = ExtResource("1_bf4sn")
+metadata/_custom_type_script = "uid://chso33xfkmf5l"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lky30")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 1048577
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_aa377")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ptt0a")
+
+[node name="HUD" parent="." instance=ExtResource("3_bf4sn")]
+
+[node name="TaskManager" parent="." instance=ExtResource("4_qhs7o")]
+
+[node name="Viewport2Din3D" parent="." instance=ExtResource("6_paiqq")]
+transform = Transform3D(-2.18557e-10, 0, -0.005, 0, 0.005, 0, 0.005, 0, -2.18557e-10, 50, 5, 0)
+screen_size = Vector2(1920, 1080)
+viewport_size = Vector2(1920, 1080)
+scene_properties_keys = PackedStringArray()

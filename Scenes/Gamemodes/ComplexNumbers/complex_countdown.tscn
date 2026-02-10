@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://65dr8283nl2w"]
+
+[ext_resource type="Script" uid="uid://dt5oaihogp2ee" path="res://Scripts/ComplexNumbers/complex_countdown.gd" id="1_h8uia"]
+
+[node name="ComplexCountdown" type="Node"]
+script = ExtResource("1_h8uia")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

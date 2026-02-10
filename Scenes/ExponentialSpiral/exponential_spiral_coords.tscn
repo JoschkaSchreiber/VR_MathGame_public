@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dk5qr5v1plsxc"]
+
+[ext_resource type="Script" uid="uid://dlpcro3n7222u" path="res://Scripts/ExponentialSpiral/exponential_spiral_coords.gd" id="1_b0gda"]
+
+[node name="ExponentialSpiralCoords" type="MeshInstance3D"]
+script = ExtResource("1_b0gda")
+
+[node name="Label3D" type="Label3D" parent="."]
+modulate = Color(1, 0, 0, 1)
+text = "X"

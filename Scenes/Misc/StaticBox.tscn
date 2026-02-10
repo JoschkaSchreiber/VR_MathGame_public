@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cr6t5mwefkfam"]
+
+[ext_resource type="Script" uid="uid://bh3doyc5mcusn" path="res://Scripts/Misc/static_box.gd" id="1_sugpr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sugpr"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4sys"]
+size = Vector3(10, 1, 10)
+
+[node name="StaticBox" type="StaticBody3D"]
+script = ExtResource("1_sugpr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_sugpr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_g4sys")

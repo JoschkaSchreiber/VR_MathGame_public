@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="SurfacePlotTask" load_steps=7 format=3 uid="uid://hajh65xeucxx"]
+
+[ext_resource type="Script" uid="uid://ireumlfgnrfq" path="res://ResourceScripts/surface_plot_task.gd" id="1_afkd1"]
+[ext_resource type="Script" uid="uid://70t7nsey6kxe" path="res://ResourceScripts/surface_plot_solution.gd" id="2_b2jy0"]
+
+[sub_resource type="Resource" id="Resource_afkd1"]
+script = ExtResource("2_b2jy0")
+function_expression = "x + y"
+index = 0
+metadata/_custom_type_script = "uid://70t7nsey6kxe"
+
+[sub_resource type="Resource" id="Resource_b2jy0"]
+script = ExtResource("2_b2jy0")
+function_expression = "x - y"
+index = 1
+metadata/_custom_type_script = "uid://70t7nsey6kxe"
+
+[sub_resource type="Resource" id="Resource_cig3j"]
+script = ExtResource("2_b2jy0")
+function_expression = "x * y"
+index = 2
+metadata/_custom_type_script = "uid://70t7nsey6kxe"
+
+[sub_resource type="Resource" id="Resource_6fhg2"]
+script = ExtResource("2_b2jy0")
+function_expression = "x / y"
+index = 3
+metadata/_custom_type_script = "uid://70t7nsey6kxe"
+
+[resource]
+script = ExtResource("1_afkd1")
+function_expression = "1/(x+y)"
+solutions = Array[ExtResource("2_b2jy0")]([SubResource("Resource_afkd1"), SubResource("Resource_b2jy0"), SubResource("Resource_cig3j"), SubResource("Resource_6fhg2")])
+correct_solution_index = 0
+metadata/_custom_type_script = "uid://ireumlfgnrfq"

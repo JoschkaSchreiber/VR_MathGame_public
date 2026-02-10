@@ -1,0 +1,198 @@
+[gd_scene load_steps=69 format=3 uid="uid://dmv02o1iagkgx"]
+
+[ext_resource type="Texture2D" uid="uid://py6lx02lsif0" path="res://assets/ComplexCoordinateSystemVertical20x20.png" id="1_3q3gy"]
+[ext_resource type="Script" uid="uid://b54om66r04ho" path="res://Scripts/ComplexNumbers/complex_numbers_vertical.gd" id="1_wsfym"]
+[ext_resource type="Material" uid="uid://6bwjwrg1xehy" path="res://themes/floor_material_grey.tres" id="2_4sg0g"]
+[ext_resource type="PackedScene" uid="uid://cgxkyesuj7oi2" path="res://Scenes/Gamemodes/ComplexNumbers/floating_label.tscn" id="2_lvv3s"]
+[ext_resource type="Shader" uid="uid://bqy1y164h3fc0" path="res://Shaders/complex_numbers_vertical.gdshader" id="3_inu8m"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="3_lvv3s"]
+[ext_resource type="PackedScene" uid="uid://c8bob34mgaxc3" path="res://Scenes/Gamemodes/ComplexNumbers/clock.tscn" id="5_wd11i"]
+[ext_resource type="Script" uid="uid://cvs43ml7ibifi" path="res://ResourceScripts/complex_numbers_task.gd" id="5_wsfym"]
+[ext_resource type="PackedScene" uid="uid://bmpse2im5ust1" path="res://Scenes/Gamemodes/ComplexNumbers/task_manager.tscn" id="6_oqtmv"]
+[ext_resource type="PackedScene" uid="uid://q7sk1vcr2q8s" path="res://Scenes/UI/complex_numbers_menu.tscn" id="7_4t3fv"]
+[ext_resource type="Resource" uid="uid://umtcr0wm3udy" path="res://ResourceScripts/Tasks/Find/task_find_1.tres" id="7_c8yq6"]
+[ext_resource type="PackedScene" uid="uid://65dr8283nl2w" path="res://Scenes/Gamemodes/ComplexNumbers/complex_countdown.tscn" id="7_oqtmv"]
+[ext_resource type="Script" uid="uid://sj0j7lo1t1pp" path="res://Scripts/ComplexNumbers/practice_mode.gd" id="8_4b03y"]
+[ext_resource type="Resource" uid="uid://pxeut8e81gcl" path="res://ResourceScripts/Tasks/Find/task_find_2.tres" id="8_ao3vo"]
+[ext_resource type="Resource" uid="uid://cg155brodvu5c" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_1.tres" id="8_uvi1f"]
+[ext_resource type="Resource" uid="uid://dv2mjymcnba55" path="res://ResourceScripts/Tasks/Find/task_find_3.tres" id="9_hsu6q"]
+[ext_resource type="Resource" uid="uid://bbdqq0n78uch2" path="res://ResourceScripts/Tasks/AddSubtract/task_add_1.tres" id="9_kkm3q"]
+[ext_resource type="Resource" uid="uid://drjwhc2hvmies" path="res://ResourceScripts/Tasks/Find/task_find_4.tres" id="10_3qx2d"]
+[ext_resource type="Resource" uid="uid://bs8jvnsiy3bun" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_1.tres" id="10_87qi2"]
+[ext_resource type="Resource" uid="uid://bogv0wc6n8507" path="res://ResourceScripts/Tasks/Find/task_find_5.tres" id="11_wd11i"]
+[ext_resource type="Resource" uid="uid://d1gw8636y1gpq" path="res://ResourceScripts/Tasks/Find/task_find_6.tres" id="12_lfvc0"]
+[ext_resource type="Resource" uid="uid://cuakp8oph3rrm" path="res://ResourceScripts/Tasks/Find/task_find_7.tres" id="13_4sg0g"]
+[ext_resource type="Resource" uid="uid://3dv521ftlpwf" path="res://ResourceScripts/Tasks/Find/task_find_8.tres" id="14_611ir"]
+[ext_resource type="Resource" uid="uid://ct1jew5ay708f" path="res://ResourceScripts/Tasks/Find/task_find_9.tres" id="15_inu8m"]
+[ext_resource type="Resource" uid="uid://bloyr7l3d34t7" path="res://ResourceScripts/Tasks/Find/task_find_10.tres" id="16_d0pxp"]
+[ext_resource type="Resource" uid="uid://r4hdtgt5a8yi" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_2.tres" id="18_4t3fv"]
+[ext_resource type="Resource" uid="uid://dokyt2vrwq2l0" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_3.tres" id="19_c5n6h"]
+[ext_resource type="Resource" uid="uid://dag3qhydlo3ol" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_4.tres" id="20_2822i"]
+[ext_resource type="Resource" uid="uid://h4gl45nae4eg" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_5.tres" id="21_p0k4o"]
+[ext_resource type="Resource" uid="uid://8nxycqcgxad3" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_6.tres" id="22_7oxsg"]
+[ext_resource type="Resource" uid="uid://bfscbq62qo8bo" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_7.tres" id="23_tu7n5"]
+[ext_resource type="Resource" uid="uid://j2myghop1nys" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_8.tres" id="24_qayxs"]
+[ext_resource type="Resource" uid="uid://cmw1bo1i5q88n" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_9.tres" id="25_c0fqj"]
+[ext_resource type="Resource" uid="uid://c23181hhqreo" path="res://ResourceScripts/Tasks/FindExpo/task_find_expo_10.tres" id="26_hthkf"]
+[ext_resource type="Resource" uid="uid://bgl3dscgvc7jy" path="res://ResourceScripts/Tasks/AddSubtract/task_add_2.tres" id="28_kx1f6"]
+[ext_resource type="Resource" uid="uid://boj1orreoo6km" path="res://ResourceScripts/Tasks/AddSubtract/task_add_3.tres" id="29_xxuot"]
+[ext_resource type="Resource" uid="uid://cadoqyi8a6lor" path="res://ResourceScripts/Tasks/AddSubtract/task_add_4.tres" id="30_t25hn"]
+[ext_resource type="Resource" uid="uid://cv0ys6f02sngo" path="res://ResourceScripts/Tasks/AddSubtract/task_add_5.tres" id="31_qkgvk"]
+[ext_resource type="Resource" uid="uid://d2myw80rovy03" path="res://ResourceScripts/Tasks/AddSubtract/task_add_6.tres" id="32_xra7d"]
+[ext_resource type="Resource" uid="uid://c156jqujwokog" path="res://ResourceScripts/Tasks/AddSubtract/task_add_7.tres" id="33_3nhl8"]
+[ext_resource type="Resource" uid="uid://de2xojs4jjw50" path="res://ResourceScripts/Tasks/AddSubtract/task_add_8.tres" id="34_kil47"]
+[ext_resource type="Resource" uid="uid://cg47lwo85kiha" path="res://ResourceScripts/Tasks/AddSubtract/task_add_9.tres" id="35_pcrwp"]
+[ext_resource type="Resource" uid="uid://crfi4nccihgpf" path="res://ResourceScripts/Tasks/AddSubtract/task_add_10.tres" id="36_hhtjl"]
+[ext_resource type="Resource" uid="uid://b2lihlpehdn5q" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_2.tres" id="38_p62ep"]
+[ext_resource type="Resource" uid="uid://dvh7g3ucb138x" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_3.tres" id="39_n0j3i"]
+[ext_resource type="Resource" uid="uid://bfcnjtdg1sabk" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_4.tres" id="40_8tlw3"]
+[ext_resource type="Resource" uid="uid://ckn5m0s4efbyc" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_5.tres" id="41_v2xj8"]
+[ext_resource type="Resource" uid="uid://p5fpxx1cmku2" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_6.tres" id="42_fgr31"]
+[ext_resource type="Resource" uid="uid://3v5ayye7k22w" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_7.tres" id="43_lel44"]
+[ext_resource type="Resource" uid="uid://bai1rpoqr05df" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_8.tres" id="44_23lqg"]
+[ext_resource type="Resource" uid="uid://dv1w6k5ltald0" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_9.tres" id="45_qsoq4"]
+[ext_resource type="Resource" uid="uid://cb74pbtkve3s2" path="res://ResourceScripts/Tasks/MultiplyDivide/task_mult_10.tres" id="46_rlpnm"]
+[ext_resource type="AudioStream" uid="uid://d0tcvuabmivt7" path="res://assets/Sounds/air-horn-sound-effect-372453.mp3" id="49_3qx2d"]
+[ext_resource type="AudioStream" uid="uid://cxp3g64svnblb" path="res://assets/Sounds/correct-6033.mp3" id="50_wd11i"]
+[ext_resource type="AudioStream" uid="uid://pkbh5jsjuxfk" path="res://assets/Sounds/game_over.mp3" id="52_lfvc0"]
+[ext_resource type="PackedScene" uid="uid://b72xyvmbaubwf" path="res://Scenes/Rufi/rufi.tscn" id="54_611ir"]
+[ext_resource type="PackedScene" uid="uid://tjw3uu0e5svj" path="res://Scenes/Misc/safety_net.tscn" id="55_inu8m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_47fhn"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_exgpl"]
+sky_material = SubResource("ProceduralSkyMaterial_47fhn")
+
+[sub_resource type="Environment" id="Environment_wsfym"]
+background_mode = 2
+sky = SubResource("Sky_exgpl")
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4b03y"]
+material = ExtResource("2_4sg0g")
+size = Vector2(20, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffput"]
+size = Vector3(20, 1, 40)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lfvc0"]
+material = ExtResource("2_4sg0g")
+size = Vector2(10, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4sg0g"]
+material = ExtResource("2_4sg0g")
+size = Vector3(10, 5, 5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_611ir"]
+points = PackedVector3Array(-5, 0, 2.5, 5, 0, 2.5, 5, -5, 11.16, -5, -5, 11.16, -5, -5, -2.5, 5, -5, -2.5, -5, 0, -2.5, 5, 0, -2.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d0pxp"]
+render_priority = 0
+shader = ExtResource("3_inu8m")
+shader_parameter/texture_albedo = ExtResource("1_3q3gy")
+shader_parameter/grid_size = 50.0
+shader_parameter/texture_resolution = 1000.0
+shader_parameter/grid_color = Color(0, 0, 0, 0.498039)
+shader_parameter/secondary_opacity = 0.1
+shader_parameter/line_thickness = 0.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xtl77"]
+material = SubResource("ShaderMaterial_d0pxp")
+size = Vector2(20, 20)
+orientation = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c8yq6"]
+size = Vector3(20, 1, 20)
+
+[node name="ComplexNumbersVertical" type="Node3D"]
+script = ExtResource("1_wsfym")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_wsfym")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_4b03y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ffput")
+
+[node name="Catwalk" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -15)
+
+[node name="MeshInstance3DSlope" type="MeshInstance3D" parent="Catwalk"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 0, -2.5, 6.83)
+mesh = SubResource("PlaneMesh_lfvc0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Catwalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+mesh = SubResource("BoxMesh_4sg0g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Catwalk"]
+shape = SubResource("ConvexPolygonShape3D_611ir")
+
+[node name="FloatingLabel" parent="." instance=ExtResource("2_lvv3s")]
+billboard = 1
+shaded = true
+fixed_size = true
+
+[node name="PlayingBoard" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+collision_layer = 1048577
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayingBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -10)
+mesh = SubResource("PlaneMesh_xtl77")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayingBoard"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 10, -10.5)
+shape = SubResource("BoxShape3D_c8yq6")
+
+[node name="Viewport2Din3D" parent="." instance=ExtResource("3_lvv3s")]
+transform = Transform3D(-2.18557e-10, 0, -0.005, 0, 0.005, 0, 0.005, 0, -2.18557e-10, 10, 10, -15)
+screen_size = Vector2(1920, 1080)
+scene = ExtResource("7_4t3fv")
+viewport_size = Vector2(1920, 1080)
+scene_properties_keys = PackedStringArray("complex_numbers_menu.gd")
+
+[node name="Clock" parent="." instance=ExtResource("5_wd11i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 14, -18.5)
+
+[node name="TaskManager" parent="." instance=ExtResource("6_oqtmv")]
+tasks_find = Array[ExtResource("5_wsfym")]([ExtResource("7_c8yq6"), ExtResource("8_ao3vo"), ExtResource("9_hsu6q"), ExtResource("10_3qx2d"), ExtResource("11_wd11i"), ExtResource("12_lfvc0"), ExtResource("13_4sg0g"), ExtResource("14_611ir"), ExtResource("15_inu8m"), ExtResource("16_d0pxp")])
+tasks_find_expo = Array[ExtResource("5_wsfym")]([ExtResource("8_uvi1f"), ExtResource("18_4t3fv"), ExtResource("19_c5n6h"), ExtResource("20_2822i"), ExtResource("21_p0k4o"), ExtResource("22_7oxsg"), ExtResource("23_tu7n5"), ExtResource("24_qayxs"), ExtResource("25_c0fqj"), ExtResource("26_hthkf")])
+tasks_add_subtract = Array[ExtResource("5_wsfym")]([ExtResource("9_kkm3q"), ExtResource("28_kx1f6"), ExtResource("29_xxuot"), ExtResource("30_t25hn"), ExtResource("31_qkgvk"), ExtResource("32_xra7d"), ExtResource("33_3nhl8"), ExtResource("34_kil47"), ExtResource("35_pcrwp"), ExtResource("36_hhtjl")])
+tasks_multiply_divide = Array[ExtResource("5_wsfym")]([ExtResource("10_87qi2"), ExtResource("38_p62ep"), ExtResource("39_n0j3i"), ExtResource("40_8tlw3"), ExtResource("41_v2xj8"), ExtResource("42_fgr31"), ExtResource("43_lel44"), ExtResource("44_23lqg"), ExtResource("45_qsoq4"), ExtResource("46_rlpnm")])
+error_margin = 1.25
+
+[node name="ComplexCountdown" parent="." node_paths=PackedStringArray("task_manager") instance=ExtResource("7_oqtmv")]
+task_manager = NodePath("../TaskManager")
+
+[node name="PracticeMode" type="Node" parent="." node_paths=PackedStringArray("task_manager")]
+script = ExtResource("8_4b03y")
+task_manager = NodePath("../TaskManager")
+
+[node name="StartSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("49_3qx2d")
+
+[node name="CorrectSolutionSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("50_wd11i")
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("52_lfvc0")
+
+[node name="Rufi" parent="." instance=ExtResource("54_611ir")]
+transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, 5, 0, 0)
+
+[node name="SafetyNet" parent="." instance=ExtResource("55_inu8m")]
+
+[connection signal="game_over" from="ComplexCountdown" to="." method="_on_complex_countdown_game_over"]

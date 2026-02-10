@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://cgxkyesuj7oi2"]
+
+[ext_resource type="Script" uid="uid://dc7hyka7lwldi" path="res://Scripts/UI/floating_label.gd" id="1_kup70"]
+
+[node name="FloatingLabel" type="Label3D"]
+sorting_offset = 10.0
+no_depth_test = true
+render_priority = 2
+outline_render_priority = 1
+text = "Re() Im()"
+font_size = 64
+script = ExtResource("1_kup70")

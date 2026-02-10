@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8bob34mgaxc3"]
+
+[ext_resource type="Script" uid="uid://cfk1wda8thr76" path="res://Scripts/ComplexNumbers/clock.gd" id="1_1jsrg"]
+[ext_resource type="AudioStream" uid="uid://d2uhyvp71mqu" path="res://assets/Sounds/clock-tick-tock-sfx-379470.mp3" id="2_hi1jx"]
+
+[node name="Clock" type="Label3D"]
+billboard = 1
+font_size = 128
+script = ExtResource("1_1jsrg")
+
+[node name="ClockSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_hi1jx")
+
+[connection signal="finished" from="ClockSound" to="." method="_on_clock_sound_finished"]

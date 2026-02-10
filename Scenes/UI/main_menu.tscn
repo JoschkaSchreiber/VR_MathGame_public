@@ -1,0 +1,70 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8xs6el8uigjc"]
+
+[ext_resource type="Script" uid="uid://dr7hsa0fflwgw" path="res://Scripts/UI/main_menu.gd" id="1_5wsvm"]
+[ext_resource type="Theme" uid="uid://d2hsngtjwhkow" path="res://themes/main_menu_button_theme.tres" id="2_i2xx2"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -367.0
+offset_top = -218.0
+offset_right = 401.0
+offset_bottom = 214.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5wsvm")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0745098, 0.164706, 1, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = -450.0
+offset_right = 800.0
+offset_bottom = 450.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="LoadSceneTutorial" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_i2xx2")
+text = "Tutorial"
+
+[node name="LoadSceneComplexNumbersVertical" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_i2xx2")
+text = "Komplexe Zahlen"
+
+[node name="LoadSceneSurfacePlot" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_i2xx2")
+text = "Surface Plot (Work in Progress)"
+
+[node name="LoadSceneTestStage" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_i2xx2")
+text = "TestStage"
+
+[connection signal="pressed" from="VBoxContainer/LoadSceneTutorial" to="." method="_on_load_scene_tutorial_pressed"]
+[connection signal="pressed" from="VBoxContainer/LoadSceneComplexNumbersVertical" to="." method="_on_load_scene_complex_numbers_vertical_pressed"]
+[connection signal="pressed" from="VBoxContainer/LoadSceneSurfacePlot" to="." method="_on_load_scene_surface_plot_pressed"]
+[connection signal="pressed" from="VBoxContainer/LoadSceneTestStage" to="." method="_on_load_scene_test_stage_pressed"]

@@ -1,0 +1,20 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://c2udti2u0jdhy"]
+
+[ext_resource type="Texture2D" uid="uid://q761q3ivedjf" path="res://assets/SliderGrabber.png" id="1_e6uiq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubuit"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_top = 25.0
+expand_margin_bottom = 25.0
+
+[resource]
+HSlider/constants/center_grabber = 1
+HSlider/icons/grabber = ExtResource("1_e6uiq")
+HSlider/icons/grabber_disabled = ExtResource("1_e6uiq")
+HSlider/icons/grabber_highlight = ExtResource("1_e6uiq")
+HSlider/styles/grabber_area = null
+HSlider/styles/slider = SubResource("StyleBoxFlat_ubuit")

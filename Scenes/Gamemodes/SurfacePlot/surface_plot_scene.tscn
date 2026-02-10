@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3 uid="uid://bbqg0ovjkyqwo"]
+
+[ext_resource type="Script" uid="uid://c1x53u1wugrkx" path="res://Scripts/SurfacePlot/surface_plot_scene.gd" id="1_hhotu"]
+[ext_resource type="PackedScene" uid="uid://c6p31khtcpqqc" path="res://Scenes/Gamemodes/SurfacePlot/surface_plot.tscn" id="1_oidka"]
+[ext_resource type="PackedScene" uid="uid://be8one03m2afr" path="res://Scenes/Gamemodes/SurfacePlot/surface_plot_task_manager.tscn" id="2_xgcpq"]
+[ext_resource type="Script" uid="uid://dkw8rxvbqmixh" path="res://Scripts/SurfacePlot/surface_plot_practice_mode.gd" id="3_5p87j"]
+[ext_resource type="PackedScene" uid="uid://cr6t5mwefkfam" path="res://Scenes/Misc/StaticBox.tscn" id="5_1p2fa"]
+[ext_resource type="Material" uid="uid://6bwjwrg1xehy" path="res://themes/floor_material_grey.tres" id="6_p7p7p"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xgcpq"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_5p87j"]
+sky_material = SubResource("ProceduralSkyMaterial_xgcpq")
+
+[sub_resource type="Environment" id="Environment_hhotu"]
+background_mode = 2
+sky = SubResource("Sky_5p87j")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1p2fa"]
+transparency = 1
+albedo_color = Color(0, 1, 1, 0)
+
+[node name="SurfacePlotScene" type="Node3D"]
+script = ExtResource("1_hhotu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_hhotu")
+
+[node name="SurfacePlot" parent="." instance=ExtResource("1_oidka")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 0)
+
+[node name="SurfacePlotTaskManager" parent="." instance=ExtResource("2_xgcpq")]
+
+[node name="SurfacePlotPracticeMode" type="Node" parent="." node_paths=PackedStringArray("task_manager")]
+script = ExtResource("3_5p87j")
+task_manager = NodePath("../SurfacePlotTaskManager")
+metadata/_custom_type_script = "uid://bgqipatyg6sna"
+
+[node name="DebugGround" parent="." instance=ExtResource("5_1p2fa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, -0.5, 0)
+size = Vector3(50, 1, 50)
+material = SubResource("StandardMaterial3D_1p2fa")
+
+[node name="Floor1" parent="." instance=ExtResource("5_1p2fa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.5, 0)
+size = Vector3(10, 1, 50)
+material = ExtResource("6_p7p7p")
+
+[node name="Floor2" parent="." instance=ExtResource("5_1p2fa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, -0.5, -30)
+size = Vector3(70, 1, 10)
+material = ExtResource("6_p7p7p")
+
+[node name="Floor3" parent="." instance=ExtResource("5_1p2fa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, -0.5, 0)
+size = Vector3(10, 1, 50)
+material = ExtResource("6_p7p7p")
+
+[node name="Floor4" parent="." instance=ExtResource("5_1p2fa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, -0.5, 30)
+size = Vector3(70, 1, 10)
+material = ExtResource("6_p7p7p")

@@ -1,0 +1,60 @@
+[gd_scene load_steps=12 format=3 uid="uid://dx27ojprfaiig"]
+
+[ext_resource type="PackedScene" uid="uid://bq86r4yll8po" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="1_a3d8c"]
+[ext_resource type="Script" uid="uid://brcd4jhhbcbec" path="res://Scripts/Player/player.gd" id="1_jlvik"]
+[ext_resource type="PackedScene" uid="uid://fiul51tsyoop" path="res://addons/godot-xr-tools/functions/function_teleport.tscn" id="2_mtuoh"]
+[ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="2_xpcdj"]
+[ext_resource type="PackedScene" uid="uid://dtvjvqg5g8vty" path="res://Scenes/UI/hud.tscn" id="3_jhyir"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="4_htcer"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="5_0u5uq"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="5_dd0ac"]
+[ext_resource type="PackedScene" uid="uid://kyhaogt0a4q8" path="res://addons/godot-xr-tools/functions/movement_flight.tscn" id="6_dd0ac"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="7_gk6dx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0u5uq"]
+height = 1.8
+
+[node name="Player" type="XROrigin3D"]
+script = ExtResource("1_jlvik")
+
+[node name="XRCamera3D" type="XRCamera3D" parent="."]
+
+[node name="LeftController" type="XRController3D" parent="."]
+tracker = &"left_hand"
+
+[node name="LeftHand" parent="LeftController" instance=ExtResource("1_a3d8c")]
+
+[node name="HUD" parent="LeftController/LeftHand" instance=ExtResource("3_jhyir")]
+transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, -0.3, 0, 0.2)
+
+[node name="MovementDirect" parent="LeftController" instance=ExtResource("4_htcer")]
+max_speed = 5.0
+strafe = true
+
+[node name="FunctionTeleport" parent="LeftController" instance=ExtResource("2_mtuoh")]
+max_slope = 45.0
+
+[node name="RightController" type="XRController3D" parent="."]
+tracker = &"right_hand"
+
+[node name="RightHand" parent="RightController" instance=ExtResource("2_xpcdj")]
+
+[node name="FunctionPointer" parent="RightController" instance=ExtResource("5_0u5uq")]
+distance = 25.0
+laser_length = 1
+show_target = true
+
+[node name="MovementTurn" parent="RightController" instance=ExtResource("7_gk6dx")]
+
+[node name="PlayerBody" parent="." instance=ExtResource("5_dd0ac")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBody"]
+shape = SubResource("CapsuleShape3D_0u5uq")
+
+[node name="MovementFlight" parent="." instance=ExtResource("6_dd0ac")]
+speed_scale = 10.0
+speed_traction = 10.0
+
+[connection signal="button_pressed" from="RightController" to="." method="_on_right_controller_button_pressed"]
+[connection signal="button_released" from="RightController" to="." method="_on_right_controller_button_released"]
+[connection signal="pointing_event" from="RightController/FunctionPointer" to="." method="_on_function_pointer_pointing_event"]

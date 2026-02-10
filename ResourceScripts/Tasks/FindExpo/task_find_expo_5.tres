@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ComplexNumbersTask" load_steps=2 format=3 uid="uid://h4gl45nae4eg"]
+
+[ext_resource type="Script" uid="uid://cvs43ml7ibifi" path="res://ResourceScripts/complex_numbers_task.gd" id="1_acvtj"]
+
+[resource]
+script = ExtResource("1_acvtj")
+task_description = "7.5*e^(j*pi*3/4)"
+target_value = Vector2(-5.3, 5.3)
+task_type = 1
+difficulty = 1
+metadata/_custom_type_script = "uid://cvs43ml7ibifi"

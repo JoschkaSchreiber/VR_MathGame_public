@@ -1,0 +1,9 @@
+[gd_scene load_steps=4 format=3 uid="uid://be8one03m2afr"]
+
+[ext_resource type="Script" uid="uid://b7y22cbvun7kg" path="res://Scripts/SurfacePlot/surface_plot_task_manager.gd" id="1_cs6uc"]
+[ext_resource type="Script" uid="uid://ireumlfgnrfq" path="res://ResourceScripts/surface_plot_task.gd" id="2_iqtvh"]
+[ext_resource type="Resource" uid="uid://hajh65xeucxx" path="res://ResourceScripts/Tasks/Fourier/task_fourier_1.tres" id="3_iqtvh"]
+
+[node name="SurfacePlotTaskManager" type="Node"]
+script = ExtResource("1_cs6uc")
+tasks_fourier = Array[ExtResource("2_iqtvh")]([ExtResource("3_iqtvh")])

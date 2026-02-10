@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=3 uid="uid://b8trp6h0nf3f5"]
+
+[ext_resource type="Script" uid="uid://dopu07r1qu8la" path="res://Scripts/ExponentialSpiral/exponential_spiral.gd" id="1_ounaj"]
+[ext_resource type="PackedScene" uid="uid://bcj61rs4nh8au" path="res://Scenes/UI/exponential_spiral_screen.tscn" id="2_nk5ro"]
+[ext_resource type="PackedScene" uid="uid://dk5qr5v1plsxc" path="res://Scenes/ExponentialSpiral/exponential_spiral_coords.tscn" id="3_qavgb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ounaj"]
+albedo_color = Color(1, 0.160784, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_nk5ro"]
+material = SubResource("StandardMaterial3D_ounaj")
+
+[node name="ExponentialSpiral" type="MeshInstance3D"]
+mesh = SubResource("SphereMesh_nk5ro")
+script = ExtResource("1_ounaj")
+
+[node name="ExponentialSpiralScreen" parent="." instance=ExtResource("2_nk5ro")]
+transform = Transform3D(-1, 6.18172e-08, -6.18172e-08, 0, 0.707107, 0.707107, 8.74228e-08, 0.707107, -0.707107, 0, -1, -1)
+
+[node name="ExponentialSpiralCoords" parent="." instance=ExtResource("3_qavgb")]
+
+[connection signal="redraw_spiral" from="ExponentialSpiralScreen" to="." method="_on_exponential_spiral_screen_redraw_spiral"]

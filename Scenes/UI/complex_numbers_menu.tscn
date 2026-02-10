@@ -1,0 +1,164 @@
+[gd_scene load_steps=5 format=3 uid="uid://q7sk1vcr2q8s"]
+
+[ext_resource type="Script" uid="uid://ctcj201nrt0t" path="res://Scripts/UI/complex_numbers_menu.gd" id="1_27yix"]
+[ext_resource type="Theme" uid="uid://d2hsngtjwhkow" path="res://themes/main_menu_button_theme.tres" id="1_s12qn"]
+[ext_resource type="Texture2D" uid="uid://bb1cf72wv4uvb" path="res://assets/return_icon.png" id="3_exes0"]
+
+[sub_resource type="Theme" id="Theme_exes0"]
+default_font_size = 32
+
+[node name="ComplexNumbersMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_27yix")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.12549, 1, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 500.0
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="ButtonLoadMainMenu" type="Button" parent="MarginContainer/VBoxContainer1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Hauptmenü"
+
+[node name="Leaderboard" type="Label" parent="MarginContainer/VBoxContainer1"]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+
+[node name="LabelCurrentTask" type="Label" parent="MarginContainer/VBoxContainer1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "AufgabeDummy"
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -946.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2"]
+layout_mode = 2
+
+[node name="ButtonBack" type="Button" parent="MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("1_s12qn")
+icon = ExtResource("3_exes0")
+
+[node name="VBoxContainerGamemodes" type="VBoxContainer" parent="MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ButtonPracticeMode" type="Button" parent="MarginContainer2/VBoxContainer/VBoxContainerGamemodes"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_s12qn")
+text = "Üben"
+
+[node name="ButtonComplexCountdown" type="Button" parent="MarginContainer2/VBoxContainer/VBoxContainerGamemodes"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_s12qn")
+text = "Complex Countdown"
+
+[node name="VBoxContainerPracticeModes" type="VBoxContainer" parent="MarginContainer2/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/VBoxContainerPracticeModes"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Aufgabentypen"
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="ButtonTaskFind" type="Button" parent="MarginContainer2/VBoxContainer/VBoxContainerPracticeModes"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_s12qn")
+text = "Normalform"
+
+[node name="ButtonTaskFindExpo" type="Button" parent="MarginContainer2/VBoxContainer/VBoxContainerPracticeModes"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_s12qn")
+text = "Exponentialschreibweise"
+
+[node name="ButtonTaskAddSubtract" type="Button" parent="MarginContainer2/VBoxContainer/VBoxContainerPracticeModes"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_s12qn")
+text = "Addieren und Subtrahieren"
+
+[node name="ButtonTaskMultiplyDivide" type="Button" parent="MarginContainer2/VBoxContainer/VBoxContainerPracticeModes"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_s12qn")
+text = "Multiplizieren und Dividieren"
+
+[node name="VBoxContainerComplexCountdown" type="VBoxContainer" parent="MarginContainer2/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/VBoxContainer/VBoxContainerComplexCountdown"]
+layout_mode = 2
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="LabelComplexCountdownExplanation" type="Label" parent="MarginContainer2/VBoxContainer/VBoxContainerComplexCountdown/MarginContainer"]
+layout_mode = 2
+theme = SubResource("Theme_exes0")
+text = "Finde in 1 Minute so viele komplexe Zahlen wie möglich.
+Richtige Antworten geben 1 Punkt und 1 Sekunde extra Zeit.
+Falsche Antworten geben 5 Sekunden Abzug."
+
+[node name="ButtonStartComplexCountdown" type="Button" parent="MarginContainer2/VBoxContainer/VBoxContainerComplexCountdown"]
+layout_mode = 2
+theme = ExtResource("1_s12qn")
+text = "Start"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer1/ButtonLoadMainMenu" to="." method="_on_button_load_main_menu_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/ButtonBack" to="." method="_on_button_back_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/VBoxContainerGamemodes/ButtonPracticeMode" to="." method="_on_button_practice_mode_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/VBoxContainerGamemodes/ButtonComplexCountdown" to="." method="_on_button_complex_countdown_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/VBoxContainerPracticeModes/ButtonTaskFind" to="." method="_on_button_task_find_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/VBoxContainerPracticeModes/ButtonTaskFindExpo" to="." method="_on_button_task_find_expo_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/VBoxContainerPracticeModes/ButtonTaskAddSubtract" to="." method="_on_button_task_add_subtract_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/VBoxContainerPracticeModes/ButtonTaskMultiplyDivide" to="." method="_on_button_task_multiply_divide_pressed"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer/VBoxContainerComplexCountdown/ButtonStartComplexCountdown" to="." method="_on_button_start_complex_countdown_pressed"]

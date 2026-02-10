@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6p31khtcpqqc"]
+
+[ext_resource type="Script" uid="uid://d4b44onehhjrf" path="res://Scripts/SurfacePlot/surface_plot.gd" id="1_aas2i"]
+
+[node name="SurfacePlot" type="MeshInstance3D"]
+script = ExtResource("1_aas2i")
+
+[node name="Marker3DPositiveX" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 0)

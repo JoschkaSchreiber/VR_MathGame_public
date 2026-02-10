@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ComplexNumbersTask" load_steps=2 format=3 uid="uid://3dv521ftlpwf"]
+
+[ext_resource type="Script" uid="uid://cvs43ml7ibifi" path="res://ResourceScripts/complex_numbers_task.gd" id="1_go6bo"]
+
+[resource]
+script = ExtResource("1_go6bo")
+task_description = "5 - 10j"
+target_value = Vector2(5, -10)
+task_type = 0
+metadata/_custom_type_script = "uid://cvs43ml7ibifi"
